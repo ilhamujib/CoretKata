@@ -87,4 +87,4 @@ godot --headless --path . --export-release "Web" build/web/index.html
 ```
 
 3. For **itch.io**, zip the contents of `build/web/` (ensuring `index.html` is at the archive root) and enable *This file will be played in the browser*. For **Vercel / Netlify**, deploy `build/web/` directly as a static directory.
-# coret_kata
+# 
