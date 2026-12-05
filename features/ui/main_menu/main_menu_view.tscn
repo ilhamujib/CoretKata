@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://dlcobjjd23h0x"]
+
+[ext_resource type="Theme" uid="uid://vcru5p43h7rd" path="res://shared/theme/notebook_theme.tres" id="1_nwow3"]
+[ext_resource type="Script" uid="uid://drf2dpyt3w1uy" path="res://features/ui/main_menu/main_menu_view.gd" id="2_6a0wq"]
+[ext_resource type="Texture2D" uid="uid://b86laq8hcqind" path="res://shared/theme/bg_notebook_page.png" id="3_exd3e"]
+[ext_resource type="FontFile" uid="uid://bs0rhi0j8rri6" path="res://shared/fonts/patrick_hand.ttf" id="4_vm64k"]
+
+[node name="MainMenuView" type="Control" unique_id=675163447 node_paths=PackedStringArray("high_score_label", "grade_all_button", "grade_3_button", "grade_4_button", "grade_5_button", "start_button", "mute_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_nwow3")
+script = ExtResource("2_6a0wq")
+high_score_label = NodePath("SafeMargin/RootVBox/HighScoreCard/HighScoreLabel")
+grade_all_button = NodePath("SafeMargin/RootVBox/GradeSection/GradeGrid/GradeAllButton")
+grade_3_button = NodePath("SafeMargin/RootVBox/GradeSection/GradeGrid/Grade3Button")
+grade_4_button = NodePath("SafeMargin/RootVBox/GradeSection/GradeGrid/Grade4Button")
+grade_5_button = NodePath("SafeMargin/RootVBox/GradeSection/GradeGrid/Grade5Button")
+start_button = NodePath("SafeMargin/RootVBox/StartButton")
+mute_button = NodePath("SafeMargin/RootVBox/TopRow/MuteButton")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1565644671]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture = ExtResource("3_exd3e")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="SafeMargin" type="MarginContainer" parent="." unique_id=1109214583]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 44
+theme_override_constants/margin_bottom = 64
+
+[node name="RootVBox" type="VBoxContainer" parent="SafeMargin" unique_id=1126342041]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TopRow" type="HBoxContainer" parent="SafeMargin/RootVBox" unique_id=722204797]
+layout_mode = 2
+alignment = 2
+
+[node name="MuteButton" type="Button" parent="SafeMargin/RootVBox/TopRow" unique_id=48947456]
+custom_minimum_size = Vector2(196, 58)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "SUARA: ON"
+
+[node name="TitleCard" type="PanelContainer" parent="SafeMargin/RootVBox" unique_id=2007897539]
+layout_mode = 2
+
+[node name="TitleVBox" type="VBoxContainer" parent="SafeMargin/RootVBox/TitleCard" unique_id=1623717336]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainTitle" type="Label" parent="SafeMargin/RootVBox/TitleCard/TitleVBox" unique_id=1184676948]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.1764706, 0.28235295, 1)
+theme_override_font_sizes/font_size = 56
+text = "CORET KATA"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="SafeMargin/RootVBox/TitleCard/TitleVBox" unique_id=141407691]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7764706, 0.15686275, 0.15686275, 1)
+theme_override_fonts/font = ExtResource("4_vm64k")
+theme_override_font_sizes/font_size = 34
+text = "JURUS EJAAN SD!"
+horizontal_alignment = 1
+
+[node name="RuleHint" type="Label" parent="SafeMargin/RootVBox" unique_id=503759388]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.23529412, 0.32941177, 1)
+theme_override_fonts/font = ExtResource("4_vm64k")
+theme_override_font_sizes/font_size = 28
+text = "Coret kata TIDAK BAKU — biarkan kata BAKU!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HighScoreCard" type="PanelContainer" parent="SafeMargin/RootVBox" unique_id=617061431]
+custom_minimum_size = Vector2(300, 68)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HighScoreLabel" type="Label" parent="SafeMargin/RootVBox/HighScoreCard" unique_id=1783755216]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5411765, 0.32156864, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "TERBAIK: 0"
+horizontal_alignment = 1
+
+[node name="GradeSection" type="VBoxContainer" parent="SafeMargin/RootVBox" unique_id=119517361]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="GradePrompt" type="Label" parent="SafeMargin/RootVBox/GradeSection" unique_id=1375794456]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.16470589, 0.24705882, 1)
+theme_override_font_sizes/font_size = 26
+text = "PILIH KELAS:"
+horizontal_alignment = 1
+
+[node name="GradeGrid" type="GridContainer" parent="SafeMargin/RootVBox/GradeSection" unique_id=1329272387]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 14
+columns = 2
+
+[node name="GradeAllButton" type="Button" parent="SafeMargin/RootVBox/GradeSection/GradeGrid" unique_id=1829183211]
+custom_minimum_size = Vector2(280, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "> Semua (3-5) <"
+
+[node name="Grade3Button" type="Button" parent="SafeMargin/RootVBox/GradeSection/GradeGrid" unique_id=388420438]
+custom_minimum_size = Vector2(280, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Kelas 3"
+
+[node name="Grade4Button" type="Button" parent="SafeMargin/RootVBox/GradeSection/GradeGrid" unique_id=2030213233]
+custom_minimum_size = Vector2(280, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Kelas 4"
+
+[node name="Grade5Button" type="Button" parent="SafeMargin/RootVBox/GradeSection/GradeGrid" unique_id=1431612250]
+custom_minimum_size = Vector2(280, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Kelas 5"
+
+[node name="StartButton" type="Button" parent="SafeMargin/RootVBox" unique_id=1167793744]
+custom_minimum_size = Vector2(396, 98)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 38
+text = "MULAI!"

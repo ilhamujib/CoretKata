@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cc1uwihumbmpn"]
+
+[ext_resource type="Script" uid="uid://cltj5xxf67mcu" path="res://features/gameplay_systems/effects_spawner.gd" id="1_ffoqw"]
+[ext_resource type="PackedScene" uid="uid://d24qsj8uessjy" path="res://features/slicing/sliced_half.tscn" id="2_gi054"]
+[ext_resource type="PackedScene" uid="uid://bv0sei6wvdw3m" path="res://features/gameplay_systems/correction_stamp.tscn" id="3_7e23p"]
+[ext_resource type="Texture2D" uid="uid://bpxgkkdr8kuey" path="res://features/slicing/assets/particle_scrap.png" id="4_vxvog"]
+
+[node name="EffectsSpawner" type="Node2D" unique_id=689406570]
+script = ExtResource("1_ffoqw")
+sliced_half_scene = ExtResource("2_gi054")
+correction_stamp_scene = ExtResource("3_7e23p")
+scrap_particle_texture = ExtResource("4_vxvog")

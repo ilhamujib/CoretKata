@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dk7jg07qeanpg"]
+
+[ext_resource type="Script" uid="uid://cax5jqfgf0p1e" path="res://features/slicing/blade_trail.gd" id="1_7oi7g"]
+[ext_resource type="Texture2D" uid="uid://brajofeobpx3" path="res://features/slicing/assets/slice_trail.png" id="2_lln8g"]
+
+[sub_resource type="Curve" id="Curve_7oi7g"]
+_data = [Vector2(0, 0.12), 0.0, 0.0, 0, 0, Vector2(0.6, 0.78), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_btef1"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.8509804, 0.16862746, 0.16862746, 0.09411765, 0.8509804, 0.16862746, 0.16862746, 0.84705883, 0.8980392, 0.22352941, 0.20784314, 1)
+
+[node name="BladeTrail" type="Node2D" unique_id=1817354247 node_paths=PackedStringArray("trail_line")]
+z_index = 20
+script = ExtResource("1_7oi7g")
+trail_line = NodePath("TrailLine")
+
+[node name="TrailLine" type="Line2D" parent="." unique_id=794095192]
+width = 16.0
+width_curve = SubResource("Curve_7oi7g")
+default_color = Color(0.8509804, 0.16862746, 0.16862746, 1)
+gradient = SubResource("Gradient_btef1")
+texture = ExtResource("2_lln8g")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d4l2o81ex77ij"]
+
+[ext_resource type="Script" uid="uid://doprnxrbm15qh" path="res://features/contexts/gameplay/gameplay_context.gd" id="1_yyo8e"]
+[ext_resource type="PackedScene" uid="uid://cc1uwihumbmpn" path="res://features/gameplay_systems/effects_spawner.tscn" id="2_i4h1a"]
+[ext_resource type="Texture2D" uid="uid://b86laq8hcqind" path="res://shared/theme/bg_notebook_page.png" id="2_osuw7"]
+[ext_resource type="PackedScene" uid="uid://dy4ncfip3220e" path="res://features/gameplay_systems/word_spawner.tscn" id="3_osuw7"]
+[ext_resource type="PackedScene" uid="uid://dk7jg07qeanpg" path="res://features/slicing/blade_trail.tscn" id="4_6rsa7"]
+[ext_resource type="PackedScene" uid="uid://evoro0h3fscb" path="res://features/ui/hud/hud.tscn" id="5_yt3ih"]
+[ext_resource type="PackedScene" uid="uid://c5ia8xqcsd0ag" path="res://features/ui/game_over/game_over_panel.tscn" id="6_ubyqt"]
+
+[node name="GameplayContext" type="Node" unique_id=1004824207 node_paths=PackedStringArray("cards_container", "effects_spawner", "word_spawner", "blade_trail", "hud", "game_over_panel")]
+script = ExtResource("1_yyo8e")
+cards_container = NodePath("Playfield/CardsContainer")
+effects_spawner = NodePath("Playfield/EffectsSpawner")
+word_spawner = NodePath("Playfield/WordSpawner")
+blade_trail = NodePath("Playfield/BladeTrail")
+hud = NodePath("UiLayer/HUD")
+game_over_panel = NodePath("UiLayer/GameOverPanel")
+
+[node name="BgLayer" type="CanvasLayer" parent="." unique_id=202817062]
+layer = -1
+
+[node name="Background" type="TextureRect" parent="BgLayer" unique_id=726439891]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2_osuw7")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Playfield" type="Node2D" parent="." unique_id=1003623604]
+
+[node name="CardsContainer" type="Node2D" parent="Playfield" unique_id=778011282]
+
+[node name="EffectsSpawner" parent="Playfield" unique_id=689406570 node_paths=PackedStringArray("shake_target") instance=ExtResource("2_i4h1a")]
+shake_target = NodePath("..")
+
+[node name="WordSpawner" parent="Playfield" unique_id=200695681 instance=ExtResource("3_osuw7")]
+
+[node name="BladeTrail" parent="Playfield" unique_id=1817354247 instance=ExtResource("4_6rsa7")]
+
+[node name="UiLayer" type="CanvasLayer" parent="." unique_id=1757212203]
+layer = 10
+
+[node name="HUD" parent="UiLayer" unique_id=516496108 instance=ExtResource("5_yt3ih")]
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverPanel" parent="UiLayer" unique_id=1423114884 instance=ExtResource("6_ubyqt")]
+visible = false
+grow_horizontal = 2
+grow_vertical = 2

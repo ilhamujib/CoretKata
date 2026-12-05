@@ -1,0 +1,847 @@
+{
+  "version": "1.0",
+  "description": "Bank kata baku dan tidak baku KBBI untuk Coret Kata (Kelas 3-5 SD)",
+  "total_entries": 120,
+  "words": [
+	{
+	  "id": "g3_01_nonstd",
+	  "raw_word": "APOTIK",
+	  "standard_word": "APOTEK",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_01_std",
+	  "raw_word": "APOTEK",
+	  "standard_word": "APOTEK",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_02_nonstd",
+	  "raw_word": "BIS",
+	  "standard_word": "BUS",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_02_std",
+	  "raw_word": "BUS",
+	  "standard_word": "BUS",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_03_nonstd",
+	  "raw_word": "NASEHAT",
+	  "standard_word": "NASIHAT",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_03_std",
+	  "raw_word": "NASIHAT",
+	  "standard_word": "NASIHAT",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_04_nonstd",
+	  "raw_word": "IJIN",
+	  "standard_word": "IZIN",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_04_std",
+	  "raw_word": "IZIN",
+	  "standard_word": "IZIN",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_05_nonstd",
+	  "raw_word": "ATLIT",
+	  "standard_word": "ATLET",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_05_std",
+	  "raw_word": "ATLET",
+	  "standard_word": "ATLET",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_06_nonstd",
+	  "raw_word": "ANTRI",
+	  "standard_word": "ANTRE",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_06_std",
+	  "raw_word": "ANTRE",
+	  "standard_word": "ANTRE",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_07_nonstd",
+	  "raw_word": "COKLAT",
+	  "standard_word": "COKELAT",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_07_std",
+	  "raw_word": "COKELAT",
+	  "standard_word": "COKELAT",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_08_nonstd",
+	  "raw_word": "POTO",
+	  "standard_word": "FOTO",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_08_std",
+	  "raw_word": "FOTO",
+	  "standard_word": "FOTO",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_09_nonstd",
+	  "raw_word": "JADUAL",
+	  "standard_word": "JADWAL",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_09_std",
+	  "raw_word": "JADWAL",
+	  "standard_word": "JADWAL",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_10_nonstd",
+	  "raw_word": "ABJAT",
+	  "standard_word": "ABJAD",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_10_std",
+	  "raw_word": "ABJAD",
+	  "standard_word": "ABJAD",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_11_nonstd",
+	  "raw_word": "LOBANG",
+	  "standard_word": "LUBANG",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_11_std",
+	  "raw_word": "LUBANG",
+	  "standard_word": "LUBANG",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_12_nonstd",
+	  "raw_word": "MANGKOK",
+	  "standard_word": "MANGKUK",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_12_std",
+	  "raw_word": "MANGKUK",
+	  "standard_word": "MANGKUK",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_13_nonstd",
+	  "raw_word": "SAMBEL",
+	  "standard_word": "SAMBAL",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_13_std",
+	  "raw_word": "SAMBAL",
+	  "standard_word": "SAMBAL",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_14_nonstd",
+	  "raw_word": "FAHAM",
+	  "standard_word": "PAHAM",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_14_std",
+	  "raw_word": "PAHAM",
+	  "standard_word": "PAHAM",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_15_nonstd",
+	  "raw_word": "FIKIR",
+	  "standard_word": "PIKIR",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_15_std",
+	  "raw_word": "PIKIR",
+	  "standard_word": "PIKIR",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_16_nonstd",
+	  "raw_word": "RAPIH",
+	  "standard_word": "RAPI",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_16_std",
+	  "raw_word": "RAPI",
+	  "standard_word": "RAPI",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_17_nonstd",
+	  "raw_word": "SAOS",
+	  "standard_word": "SAUS",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_17_std",
+	  "raw_word": "SAUS",
+	  "standard_word": "SAUS",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_18_nonstd",
+	  "raw_word": "SUPIR",
+	  "standard_word": "SOPIR",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_18_std",
+	  "raw_word": "SOPIR",
+	  "standard_word": "SOPIR",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_19_nonstd",
+	  "raw_word": "TELPON",
+	  "standard_word": "TELEPON",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_19_std",
+	  "raw_word": "TELEPON",
+	  "standard_word": "TELEPON",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_20_nonstd",
+	  "raw_word": "JAMAN",
+	  "standard_word": "ZAMAN",
+	  "is_standard": false,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g3_20_std",
+	  "raw_word": "ZAMAN",
+	  "standard_word": "ZAMAN",
+	  "is_standard": true,
+	  "grade_level": 3
+	},
+	{
+	  "id": "g4_01_nonstd",
+	  "raw_word": "PRAKTEK",
+	  "standard_word": "PRAKTIK",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_01_std",
+	  "raw_word": "PRAKTIK",
+	  "standard_word": "PRAKTIK",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_02_nonstd",
+	  "raw_word": "AKTIFITAS",
+	  "standard_word": "AKTIVITAS",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_02_std",
+	  "raw_word": "AKTIVITAS",
+	  "standard_word": "AKTIVITAS",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_03_nonstd",
+	  "raw_word": "AKTIP",
+	  "standard_word": "AKTIF",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_03_std",
+	  "raw_word": "AKTIF",
+	  "standard_word": "AKTIF",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_04_nonstd",
+	  "raw_word": "RESIKO",
+	  "standard_word": "RISIKO",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_04_std",
+	  "raw_word": "RISIKO",
+	  "standard_word": "RISIKO",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_05_nonstd",
+	  "raw_word": "SISTIM",
+	  "standard_word": "SISTEM",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_05_std",
+	  "raw_word": "SISTEM",
+	  "standard_word": "SISTEM",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_06_nonstd",
+	  "raw_word": "TEHNIK",
+	  "standard_word": "TEKNIK",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_06_std",
+	  "raw_word": "TEKNIK",
+	  "standard_word": "TEKNIK",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_07_nonstd",
+	  "raw_word": "KREATIP",
+	  "standard_word": "KREATIF",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_07_std",
+	  "raw_word": "KREATIF",
+	  "standard_word": "KREATIF",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_08_nonstd",
+	  "raw_word": "OBYEK",
+	  "standard_word": "OBJEK",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_08_std",
+	  "raw_word": "OBJEK",
+	  "standard_word": "OBJEK",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_09_nonstd",
+	  "raw_word": "SUBYEK",
+	  "standard_word": "SUBJEK",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_09_std",
+	  "raw_word": "SUBJEK",
+	  "standard_word": "SUBJEK",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_10_nonstd",
+	  "raw_word": "KWITANSI",
+	  "standard_word": "KUITANSI",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_10_std",
+	  "raw_word": "KUITANSI",
+	  "standard_word": "KUITANSI",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_11_nonstd",
+	  "raw_word": "KWALITAS",
+	  "standard_word": "KUALITAS",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_11_std",
+	  "raw_word": "KUALITAS",
+	  "standard_word": "KUALITAS",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_12_nonstd",
+	  "raw_word": "KWANTITAS",
+	  "standard_word": "KUANTITAS",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_12_std",
+	  "raw_word": "KUANTITAS",
+	  "standard_word": "KUANTITAS",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_13_nonstd",
+	  "raw_word": "IJASAH",
+	  "standard_word": "IJAZAH",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_13_std",
+	  "raw_word": "IJAZAH",
+	  "standard_word": "IJAZAH",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_14_nonstd",
+	  "raw_word": "JENDRAL",
+	  "standard_word": "JENDERAL",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_14_std",
+	  "raw_word": "JENDERAL",
+	  "standard_word": "JENDERAL",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_15_nonstd",
+	  "raw_word": "KARIR",
+	  "standard_word": "KARIER",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_15_std",
+	  "raw_word": "KARIER",
+	  "standard_word": "KARIER",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_16_nonstd",
+	  "raw_word": "KOMPLIT",
+	  "standard_word": "KOMPLET",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_16_std",
+	  "raw_word": "KOMPLET",
+	  "standard_word": "KOMPLET",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_17_nonstd",
+	  "raw_word": "MUSIUM",
+	  "standard_word": "MUSEUM",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_17_std",
+	  "raw_word": "MUSEUM",
+	  "standard_word": "MUSEUM",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_18_nonstd",
+	  "raw_word": "NAFAS",
+	  "standard_word": "NAPAS",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_18_std",
+	  "raw_word": "NAPAS",
+	  "standard_word": "NAPAS",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_19_nonstd",
+	  "raw_word": "PERDULI",
+	  "standard_word": "PEDULI",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_19_std",
+	  "raw_word": "PEDULI",
+	  "standard_word": "PEDULI",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_20_nonstd",
+	  "raw_word": "SEKEDAR",
+	  "standard_word": "SEKADAR",
+	  "is_standard": false,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g4_20_std",
+	  "raw_word": "SEKADAR",
+	  "standard_word": "SEKADAR",
+	  "is_standard": true,
+	  "grade_level": 4
+	},
+	{
+	  "id": "g5_01_nonstd",
+	  "raw_word": "ANALISA",
+	  "standard_word": "ANALISIS",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_01_std",
+	  "raw_word": "ANALISIS",
+	  "standard_word": "ANALISIS",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_02_nonstd",
+	  "raw_word": "ATMOSFIR",
+	  "standard_word": "ATMOSFER",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_02_std",
+	  "raw_word": "ATMOSFER",
+	  "standard_word": "ATMOSFER",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_03_nonstd",
+	  "raw_word": "DETIL",
+	  "standard_word": "DETAIL",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_03_std",
+	  "raw_word": "DETAIL",
+	  "standard_word": "DETAIL",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_04_nonstd",
+	  "raw_word": "DIAGNOSA",
+	  "standard_word": "DIAGNOSIS",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_04_std",
+	  "raw_word": "DIAGNOSIS",
+	  "standard_word": "DIAGNOSIS",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_05_nonstd",
+	  "raw_word": "EKSTRIM",
+	  "standard_word": "EKSTREM",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_05_std",
+	  "raw_word": "EKSTREM",
+	  "standard_word": "EKSTREM",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_06_nonstd",
+	  "raw_word": "ENERJI",
+	  "standard_word": "ENERGI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_06_std",
+	  "raw_word": "ENERGI",
+	  "standard_word": "ENERGI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_07_nonstd",
+	  "raw_word": "PEBRUARI",
+	  "standard_word": "FEBRUARI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_07_std",
+	  "raw_word": "FEBRUARI",
+	  "standard_word": "FEBRUARI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_08_nonstd",
+	  "raw_word": "FREKWENSI",
+	  "standard_word": "FREKUENSI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_08_std",
+	  "raw_word": "FREKUENSI",
+	  "standard_word": "FREKUENSI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_09_nonstd",
+	  "raw_word": "GISI",
+	  "standard_word": "GIZI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_09_std",
+	  "raw_word": "GIZI",
+	  "standard_word": "GIZI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_10_nonstd",
+	  "raw_word": "HEMBUS",
+	  "standard_word": "EMBUS",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_10_std",
+	  "raw_word": "EMBUS",
+	  "standard_word": "EMBUS",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_11_nonstd",
+	  "raw_word": "HIMBAU",
+	  "standard_word": "IMBAU",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_11_std",
+	  "raw_word": "IMBAU",
+	  "standard_word": "IMBAU",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_12_nonstd",
+	  "raw_word": "INDERA",
+	  "standard_word": "INDRA",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_12_std",
+	  "raw_word": "INDRA",
+	  "standard_word": "INDRA",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_13_nonstd",
+	  "raw_word": "KATAGORI",
+	  "standard_word": "KATEGORI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_13_std",
+	  "raw_word": "KATEGORI",
+	  "standard_word": "KATEGORI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_14_nonstd",
+	  "raw_word": "KONKRIT",
+	  "standard_word": "KONKRET",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_14_std",
+	  "raw_word": "KONKRET",
+	  "standard_word": "KONKRET",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_15_nonstd",
+	  "raw_word": "MATERAI",
+	  "standard_word": "METERAI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_15_std",
+	  "raw_word": "METERAI",
+	  "standard_word": "METERAI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_16_nonstd",
+	  "raw_word": "METODA",
+	  "standard_word": "METODE",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_16_std",
+	  "raw_word": "METODE",
+	  "standard_word": "METODE",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_17_nonstd",
+	  "raw_word": "MODREN",
+	  "standard_word": "MODERN",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_17_std",
+	  "raw_word": "MODERN",
+	  "standard_word": "MODERN",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_18_nonstd",
+	  "raw_word": "NOPEMBER",
+	  "standard_word": "NOVEMBER",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_18_std",
+	  "raw_word": "NOVEMBER",
+	  "standard_word": "NOVEMBER",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_19_nonstd",
+	  "raw_word": "PROPINSI",
+	  "standard_word": "PROVINSI",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_19_std",
+	  "raw_word": "PROVINSI",
+	  "standard_word": "PROVINSI",
+	  "is_standard": true,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_20_nonstd",
+	  "raw_word": "SEKSAMA",
+	  "standard_word": "SAKSAMA",
+	  "is_standard": false,
+	  "grade_level": 5
+	},
+	{
+	  "id": "g5_20_std",
+	  "raw_word": "SAKSAMA",
+	  "standard_word": "SAKSAMA",
+	  "is_standard": true,
+	  "grade_level": 5
+	}
+  ]
+}

@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://evoro0h3fscb"]
+
+[ext_resource type="Theme" uid="uid://vcru5p43h7rd" path="res://shared/theme/notebook_theme.tres" id="1_33v1q"]
+[ext_resource type="Script" uid="uid://cp1mo22ldmrax" path="res://features/ui/hud/hud.gd" id="2_3n3ef"]
+[ext_resource type="Texture2D" uid="uid://crk5h15rvm28q" path="res://features/ui/hud/icon_heart_full.png" id="3_4ivrk"]
+[ext_resource type="Texture2D" uid="uid://c2vv0o0r1dox8" path="res://features/ui/hud/icon_heart_empty.png" id="4_oilnp"]
+[ext_resource type="FontFile" uid="uid://bs0rhi0j8rri6" path="res://shared/fonts/patrick_hand.ttf" id="5_3n3ef"]
+
+[node name="HUD" type="Control" unique_id=516496108 node_paths=PackedStringArray("score_label", "combo_label", "grade_label", "heart_icons", "mute_button", "pause_button", "pause_overlay", "resume_button", "menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_33v1q")
+script = ExtResource("2_3n3ef")
+score_label = NodePath("TopMargin/HeaderVBox/TopRow/ScoreBox/ScoreLabel")
+combo_label = NodePath("TopMargin/HeaderVBox/ComboLabel")
+grade_label = NodePath("TopMargin/HeaderVBox/TopRow/ScoreBox/GradeLabel")
+heart_icons = [NodePath("TopMargin/HeaderVBox/TopRow/HeartsContainer/Heart1"), NodePath("TopMargin/HeaderVBox/TopRow/HeartsContainer/Heart2"), NodePath("TopMargin/HeaderVBox/TopRow/HeartsContainer/Heart3")]
+heart_full_texture = ExtResource("3_4ivrk")
+heart_empty_texture = ExtResource("4_oilnp")
+mute_button = NodePath("TopMargin/HeaderVBox/TopRow/ButtonsBox/MuteButton")
+pause_button = NodePath("TopMargin/HeaderVBox/TopRow/ButtonsBox/PauseButton")
+pause_overlay = NodePath("PauseOverlay")
+resume_button = NodePath("PauseOverlay/CenterBox/PauseCard/CardVBox/ResumeButton")
+menu_button = NodePath("PauseOverlay/CenterBox/PauseCard/CardVBox/MenuButton")
+
+[node name="TopMargin" type="MarginContainer" parent="." unique_id=836125858]
+layout_mode = 0
+anchor_right = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="HeaderVBox" type="VBoxContainer" parent="TopMargin" unique_id=274777538]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="TopRow" type="HBoxContainer" parent="TopMargin/HeaderVBox" unique_id=658121264]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="ScoreBox" type="VBoxContainer" parent="TopMargin/HeaderVBox/TopRow" unique_id=378680903]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ScoreLabel" type="Label" parent="TopMargin/HeaderVBox/TopRow/ScoreBox" unique_id=1766913689]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.16470589, 0.22745098, 1)
+theme_override_font_sizes/font_size = 32
+text = "SKOR: 0"
+
+[node name="GradeLabel" type="Label" parent="TopMargin/HeaderVBox/TopRow/ScoreBox" unique_id=1188164706]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2901961, 0.3647059, 0.45882353, 1)
+theme_override_fonts/font = ExtResource("5_3n3ef")
+theme_override_font_sizes/font_size = 22
+text = "Semua Kelas (3-5)"
+
+[node name="HeartsContainer" type="HBoxContainer" parent="TopMargin/HeaderVBox/TopRow" unique_id=365881949]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="Heart1" type="TextureRect" parent="TopMargin/HeaderVBox/TopRow/HeartsContainer" unique_id=127106982]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_4ivrk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="TopMargin/HeaderVBox/TopRow/HeartsContainer" unique_id=1801601704]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_4ivrk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="TopMargin/HeaderVBox/TopRow/HeartsContainer" unique_id=776815304]
+custom_minimum_size = Vector2(42, 42)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_4ivrk")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonsBox" type="HBoxContainer" parent="TopMargin/HeaderVBox/TopRow" unique_id=126227699]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MuteButton" type="Button" parent="TopMargin/HeaderVBox/TopRow/ButtonsBox" unique_id=2062284965]
+custom_minimum_size = Vector2(132, 54)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+text = "SUARA"
+
+[node name="PauseButton" type="Button" parent="TopMargin/HeaderVBox/TopRow/ButtonsBox" unique_id=1040759688]
+custom_minimum_size = Vector2(104, 54)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 22
+text = "||"
+
+[node name="ComboLabel" type="Label" parent="TopMargin/HeaderVBox" unique_id=907226775]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8509804, 0.41960785, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 28
+text = "KOMBO x2!"
+
+[node name="PauseOverlay" type="Control" parent="." unique_id=1214016140]
+visible = false
+z_index = 10
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Backdrop" type="ColorRect" parent="PauseOverlay" unique_id=1469580625]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11764706, 0.14117648, 0.1882353, 0.53333336)
+
+[node name="CenterBox" type="CenterContainer" parent="PauseOverlay" unique_id=1899676345]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PauseCard" type="PanelContainer" parent="PauseOverlay/CenterBox" unique_id=453169041]
+custom_minimum_size = Vector2(480, 340)
+layout_mode = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="PauseOverlay/CenterBox/PauseCard" unique_id=1268977081]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/CenterBox/PauseCard/CardVBox" unique_id=1815181781]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.16470589, 0.22745098, 1)
+theme_override_font_sizes/font_size = 42
+text = "DIJEDA"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/CardVBox" unique_id=1990672577]
+custom_minimum_size = Vector2(360, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "LANJUTKAN"
+
+[node name="MenuButton" type="Button" parent="PauseOverlay/CenterBox/PauseCard/CardVBox" unique_id=1692758555]
+custom_minimum_size = Vector2(360, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "MENU UTAMA"

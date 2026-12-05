@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://opma5ijt3fuj"]
+
+[ext_resource type="Script" uid="uid://c6718nrvop08n" path="res://features/contexts/root/root_context.gd" id="1_5ycni"]
+[ext_resource type="PackedScene" uid="uid://dnoburx3k84k5" path="res://features/audio/audio_service.tscn" id="2_rdxge"]
+[ext_resource type="PackedScene" uid="uid://s4ri3uonxh81" path="res://features/contexts/main_menu/main_menu_context.tscn" id="3_6pdxu"]
+[ext_resource type="PackedScene" uid="uid://d4l2o81ex77ij" path="res://features/contexts/gameplay/gameplay_context.tscn" id="4_2b1ul"]
+
+[node name="RootContext" type="Node" unique_id=1268870499 node_paths=PackedStringArray("shared_services_container", "context_container")]
+script = ExtResource("1_5ycni")
+shared_services_container = NodePath("SharedServices")
+context_container = NodePath("ContextContainer")
+audio_service_scene = ExtResource("2_rdxge")
+main_menu_context_scene = ExtResource("3_6pdxu")
+gameplay_context_scene = ExtResource("4_2b1ul")
+
+[node name="SharedServices" type="Node" parent="." unique_id=265772315]
+
+[node name="ContextContainer" type="Node" parent="." unique_id=1698226030]

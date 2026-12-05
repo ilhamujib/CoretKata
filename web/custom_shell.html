@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="description" content="Coret Kata — Jurus Ejaan SD! Permainan edukasi KBBI untuk melatih membedakan kata baku dan tidak baku.">
+	<meta name="theme-color" content="#fbf7ec">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>$GODOT_PROJECT_NAME — Jurus Ejaan SD!</title>
+	<style>
+		:root {
+			--desk-bg: #e7dcc7;
+			--desk-vignette: #d8c9ae;
+			--paper-bg: #fbf7ec;
+			--paper-line: rgba(138, 184, 226, 0.48);
+			--paper-margin: rgba(214, 72, 72, 0.5);
+			--note-bg: #fff7de;
+			--note-border: #d4ba6e;
+			--ink: #222a3f;
+			--ink-muted: #525d75;
+			--red-pen: #d62828;
+			--red-pen-soft: #e05252;
+			--tape-bg: #f4b841;
+			--tape-hover: #f9c95e;
+			--tape-border: #c98d24;
+			--emerald: #1e874b;
+			--shadow-soft: 0 18px 44px rgba(58, 44, 24, 0.22), 0 4px 12px rgba(58, 44, 24, 0.12);
+			--shadow-card: 0 6px 16px rgba(92, 78, 52, 0.18);
+			--font-ui: "Andika", "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+			--font-hand: "Patrick Hand", "Trebuchet MS", "Nunito", "Segoe UI", system-ui, sans-serif;
+			--progress: 0%;
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		html,
+		body {
+			margin: 0;
+			padding: 0;
+			inline-size: 100%;
+			block-size: 100%;
+			block-size: 100dvh;
+			overflow: clip;
+			overscroll-behavior: none;
+			background-color: var(--desk-bg);
+			color: var(--ink);
+			font-family: var(--font-ui);
+			-webkit-tap-highlight-color: transparent;
+		}
+
+		body {
+			background-image:
+				radial-gradient(circle at 50% 35%, rgba(255, 250, 238, 0.55) 0%, transparent 65%),
+				repeating-linear-gradient(
+					90deg,
+					rgba(128, 96, 52, 0.025) 0px,
+					rgba(128, 96, 52, 0.025) 2px,
+					transparent 2px,
+					transparent 18px
+				),
+				linear-gradient(160deg, var(--desk-bg) 0%, var(--desk-vignette) 100%);
+			display: grid;
+			place-items: center;
+		}
+
+		.app-shell {
+			position: relative;
+			inline-size: 100%;
+			block-size: 100%;
+			block-size: 100dvh;
+			display: grid;
+			place-items: center;
+			padding-block: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-bottom));
+			padding-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+			background: inherit;
+		}
+
+		.app-shell:fullscreen {
+			padding: 0;
+		}
+
+		/* Compact floating desk toolbar (outside the 9:16 notebook frame on desktop) */
+		.desk-controls {
+			position: fixed;
+			inset-block-start: max(0.85rem, env(safe-area-inset-top));
+			inset-inline-end: max(0.85rem, env(safe-area-inset-right));
+			z-index: 20;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-end;
+			gap: 0.5rem;
+		}
+
+		.desk-btn {
+			appearance: none;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			gap: 0.45rem;
+			min-block-size: 2.5rem;
+			min-inline-size: 2.5rem;
+			padding-block: 0.5rem;
+			padding-inline: 0.85rem;
+			border-radius: 999px;
+			border: 2px solid var(--note-border);
+			background-color: var(--note-bg);
+			color: var(--ink);
+			font-family: var(--font-ui);
+			font-size: 0.875rem;
+			font-weight: 700;
+			line-height: 1;
+			cursor: pointer;
+			box-shadow: 0 3px 10px rgba(58, 44, 24, 0.14);
+			transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 140ms ease, box-shadow 180ms ease;
+		}
+
+		.desk-btn:hover {
+			background-color: #fff2c4;
+			transform: translateY(-2px) scale(1.06) rotate(-1.5deg);
+			box-shadow: 0 6px 16px rgba(58, 44, 24, 0.2);
+		}
+
+		.desk-btn:active {
+			transform: translateY(1px) scale(1.08, 0.88) rotate(1deg);
+			transition-duration: 70ms;
+		}
+
+		.desk-btn:focus-visible {
+			outline: 3px solid var(--red-pen);
+			outline-offset: 2px;
+		}
+
+		.desk-btn[hidden] {
+			display: none;
+		}
+
+		.desk-btn svg {
+			inline-size: 1.05rem;
+			block-size: 1.05rem;
+			flex-shrink: 0;
+		}
+
+		.desk-btn svg[hidden] {
+			display: none;
+		}
+
+		@media (max-width: 959px) {
+			.desk-btn {
+				padding: 0;
+			}
+
+			.desk-btn-label {
+				position: absolute;
+				inline-size: 1px;
+				block-size: 1px;
+				margin: -1px;
+				padding: 0;
+				overflow: clip;
+				clip-path: inset(50%);
+				white-space: nowrap;
+				border: 0;
+			}
+		}
+
+		/* Centered 9:16 portrait notebook stage */
+		.game-frame {
+			position: relative;
+			aspect-ratio: 9 / 16;
+			block-size: min(calc(100dvh - 1.5rem), calc((100dvw - 1.5rem) * 16 / 9));
+			inline-size: min(calc(100dvw - 1.5rem), calc((100dvh - 1.5rem) * 9 / 16));
+			max-inline-size: 100%;
+			max-block-size: 100%;
+			border-radius: 16px;
+			border: 2px solid rgba(180, 154, 102, 0.55);
+			background-color: var(--paper-bg);
+			box-shadow: var(--shadow-soft);
+			overflow: clip;
+			container: stage / inline-size;
+		}
+
+		.app-shell:fullscreen .game-frame {
+			block-size: min(100dvh, calc(100dvw * 16 / 9));
+			inline-size: min(100dvw, calc(100dvh * 9 / 16));
+			border-radius: 0;
+			border: 0;
+		}
+
+		#canvas {
+			display: block;
+			inline-size: 100%;
+			block-size: 100%;
+			border: 0;
+			margin: 0;
+			padding: 0;
+			touch-action: none;
+			user-select: none;
+			-webkit-user-select: none;
+			-webkit-touch-callout: none;
+			background-color: var(--paper-bg);
+		}
+
+		#canvas:focus {
+			outline: none;
+		}
+
+		/* Lined notebook loading overlay */
+		#status {
+			position: absolute;
+			inset: 0;
+			z-index: 10;
+			display: flex;
+			flex-direction: column;
+			justify-content: safe center;
+			align-items: center;
+			gap: clamp(0.9rem, 3.2cqi, 1.4rem);
+			padding-block: 1.5rem;
+			padding-inline: clamp(1rem, 6cqi, 2rem);
+			text-align: center;
+			background-color: var(--paper-bg);
+			background-image:
+				linear-gradient(
+					90deg,
+					transparent 0,
+					transparent 11.5%,
+					var(--paper-margin) 11.5%,
+					var(--paper-margin) calc(11.5% + 2px),
+					transparent calc(11.5% + 2px)
+				),
+				repeating-linear-gradient(
+					180deg,
+					transparent 0px,
+					transparent 31px,
+					var(--paper-line) 31px,
+					var(--paper-line) 32.5px
+				);
+			opacity: 1;
+			transition: opacity 280ms ease;
+		}
+
+		#status.is-fading {
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		/* Notebook double top header rule */
+		#status::before {
+			content: "";
+			position: absolute;
+			inset-block-start: 10%;
+			inset-inline: 0;
+			block-size: 5px;
+			border-block-start: 1.5px solid var(--paper-line);
+			border-block-end: 1.5px solid var(--paper-line);
+			pointer-events: none;
+		}
+
+		.brand-card {
+			position: relative;
+			inline-size: min(100%, 22rem);
+			padding-block: clamp(1.1rem, 4.5cqi, 1.65rem);
+			padding-inline: clamp(1rem, 4.5cqi, 1.5rem);
+			border-radius: 12px;
+			border: 2px solid var(--note-border);
+			background-color: var(--note-bg);
+			box-shadow: var(--shadow-card);
+		}
+
+		.brand-emblem {
+			inline-size: clamp(4.5rem, 22cqi, 6.25rem);
+			block-size: clamp(4.5rem, 22cqi, 6.25rem);
+			margin-inline: auto;
+			margin-block-end: 0.65rem;
+			display: block;
+			filter: drop-shadow(0 4px 8px rgba(34, 42, 63, 0.14));
+			animation: float-emblem 2.8s ease-in-out infinite;
+		}
+
+		.brand-title {
+			margin: 0;
+			font-size: clamp(1.55rem, 1.1rem + 4.5cqi, 2.35rem);
+			font-weight: 800;
+			letter-spacing: 0.04em;
+			line-height: 1.1;
+			color: var(--ink);
+		}
+
+		.brand-subtitle {
+			margin: 0.35rem 0 0;
+			font-family: var(--font-hand);
+			font-size: clamp(1rem, 0.85rem + 2.2cqi, 1.35rem);
+			font-weight: 700;
+			letter-spacing: 0.03em;
+			color: var(--red-pen);
+		}
+
+		.brand-tagline {
+			margin: 0.65rem 0 0;
+			font-size: clamp(0.85rem, 0.78rem + 1.2cqi, 1rem);
+			line-height: 1.4;
+			color: var(--ink-muted);
+		}
+
+		.brand-tagline strong {
+			color: var(--ink);
+		}
+
+		/* Loading progress module */
+		.progress-block {
+			inline-size: min(88%, 20rem);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.55rem;
+		}
+
+		.progress-block[hidden] {
+			display: none;
+		}
+
+		.progress-track {
+			position: relative;
+			inline-size: 100%;
+			block-size: 16px;
+			border-radius: 999px;
+			border: 2px solid var(--note-border);
+			background-color: var(--note-bg);
+			box-shadow: inset 0 2px 4px rgba(92, 78, 52, 0.14);
+			overflow: clip;
+		}
+
+		.progress-fill {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 0;
+			inline-size: var(--progress);
+			border-radius: 999px;
+			background: linear-gradient(90deg, var(--red-pen) 0%, var(--red-pen-soft) 60%, var(--tape-bg) 100%);
+			transition: inline-size 140ms ease-out;
+		}
+
+		.progress-track.is-indeterminate .progress-fill {
+			inline-size: 42%;
+			animation: indeterminate-slide 1.25s ease-in-out infinite;
+		}
+
+		/* Keep native <progress> accessible for screen readers */
+		#status-progress {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			margin: -1px;
+			padding: 0;
+			overflow: clip;
+			clip-path: inset(50%);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		#status-label {
+			margin: 0;
+			font-size: clamp(0.875rem, 0.8rem + 1.1cqi, 1rem);
+			font-weight: 700;
+			color: var(--ink);
+		}
+
+		/* Error notice card */
+		#status-notice {
+			inline-size: min(92%, 22rem);
+			padding: 1.1rem 1.25rem;
+			border-radius: 12px;
+			border: 2px solid var(--red-pen);
+			background-color: #fff4f2;
+			color: #6b1a1a;
+			box-shadow: var(--shadow-card);
+			text-align: center;
+			line-height: 1.45;
+		}
+
+		#status-notice[hidden] {
+			display: none;
+		}
+
+		.notice-title {
+			margin: 0 0 0.45rem;
+			font-size: 1.05rem;
+			font-weight: 800;
+			color: var(--red-pen);
+		}
+
+		#status-notice-text {
+			margin: 0;
+			font-size: 0.9rem;
+			word-break: break-word;
+		}
+
+		.reload-btn {
+			appearance: none;
+			margin-block-start: 0.9rem;
+			padding-block: 0.55rem;
+			padding-inline: 1.2rem;
+			border-radius: 10px;
+			border: 2px solid var(--tape-border);
+			background-color: var(--tape-bg);
+			color: var(--ink);
+			font-family: var(--font-ui);
+			font-size: 0.9rem;
+			font-weight: 800;
+			cursor: pointer;
+			box-shadow: 0 3px 0 var(--tape-border);
+			transition: transform 100ms ease, background-color 100ms ease;
+		}
+
+		.reload-btn:hover {
+			background-color: var(--tape-hover);
+		}
+
+		.reload-btn:active {
+			transform: translateY(2px);
+		}
+
+		/* Native modal dialog for "Cara Main" */
+		dialog.help-dialog {
+			inline-size: min(90dvw, 24rem);
+			max-block-size: 86dvh;
+			padding: 0;
+			border: 2px solid var(--note-border);
+			border-radius: 14px;
+			background-color: var(--note-bg);
+			color: var(--ink);
+			box-shadow: var(--shadow-soft);
+			overflow: auto;
+		}
+
+		dialog.help-dialog::backdrop {
+			background: rgba(34, 42, 63, 0.52);
+			backdrop-filter: blur(3px);
+		}
+
+		.dialog-body {
+			padding: 1.25rem 1.35rem;
+		}
+
+		.dialog-header {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			margin-block-end: 0.85rem;
+			padding-block-end: 0.65rem;
+			border-block-end: 2px dashed var(--note-border);
+		}
+
+		.dialog-header h2 {
+			margin: 0;
+			font-size: 1.2rem;
+			font-weight: 800;
+			color: var(--ink);
+		}
+
+		.dialog-list {
+			margin: 0;
+			padding-inline-start: 1.25rem;
+			display: flex;
+			flex-direction: column;
+			gap: 0.6rem;
+			font-size: 0.95rem;
+			line-height: 1.45;
+		}
+
+		.dialog-list strong.bad {
+			color: var(--red-pen);
+		}
+
+		.dialog-list strong.good {
+			color: var(--emerald);
+		}
+
+		.dialog-actions {
+			margin-block-start: 1.15rem;
+			display: flex;
+			justify-content: flex-end;
+		}
+
+		.dialog-close-btn {
+			appearance: none;
+			padding-block: 0.5rem;
+			padding-inline: 1.15rem;
+			border-radius: 10px;
+			border: 2px solid var(--tape-border);
+			background-color: var(--tape-bg);
+			color: var(--ink);
+			font-family: var(--font-ui);
+			font-size: 0.92rem;
+			font-weight: 800;
+			cursor: pointer;
+		}
+
+		.dialog-close-btn:hover {
+			background-color: var(--tape-hover);
+		}
+
+		.dialog-close-btn:focus-visible {
+			outline: 3px solid var(--red-pen);
+			outline-offset: 2px;
+		}
+
+		.noscript-banner {
+			position: fixed;
+			inset: 0;
+			z-index: 50;
+			display: grid;
+			place-items: center;
+			padding: 1.5rem;
+			background-color: var(--paper-bg);
+			color: var(--ink);
+			text-align: center;
+			font-weight: 700;
+		}
+
+		/* Mobile & narrow portrait screens: seamless edge-to-edge fit */
+		@media (max-width: 640px), (max-aspect-ratio: 3 / 4) {
+			html,
+			body {
+				background-color: var(--paper-bg);
+				background-image: none;
+			}
+
+			.app-shell {
+				padding: 0;
+				background: var(--paper-bg);
+			}
+
+			.game-frame {
+				block-size: min(100dvh, calc(100dvw * 16 / 9));
+				inline-size: min(100dvw, calc(100dvh * 9 / 16));
+				border-radius: 0;
+				border: 0;
+				box-shadow: none;
+			}
+
+			/* Hide floating toolbar on narrow mobile portrait so HUD stays unobstructed */
+			.desk-controls {
+				display: none;
+			}
+		}
+
+		@keyframes float-emblem {
+			0%,
+			100% {
+				transform: translateY(0);
+			}
+			50% {
+				transform: translateY(-4px);
+			}
+		}
+
+		@keyframes indeterminate-slide {
+			0%,
+			100% {
+				transform: translateX(0%);
+			}
+			50% {
+				transform: translateX(138%);
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.brand-emblem,
+			.progress-track.is-indeterminate .progress-fill {
+				animation: none;
+			}
+
+			.progress-track.is-indeterminate .progress-fill {
+				inline-size: 60%;
+				inset-inline-start: 20%;
+			}
+
+			#status,
+			.progress-fill,
+			.desk-btn {
+				transition: none;
+			}
+		}
+	</style>
+	$GODOT_HEAD_INCLUDE
+</head>
+<body>
+	<div id="app-shell" class="app-shell">
+		<div class="desk-controls" aria-label="Kontrol tampilan">
+			<button id="help-btn" class="desk-btn" type="button" aria-haspopup="dialog" aria-controls="help-dialog">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<circle cx="12" cy="12" r="10"></circle>
+					<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+					<line x1="12" y1="17" x2="12.01" y2="17"></line>
+				</svg>
+				<span class="desk-btn-label">Cara Main</span>
+			</button>
+			<button id="fullscreen-btn" class="desk-btn" type="button" aria-pressed="false" hidden>
+				<svg id="fullscreen-icon-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<polyline points="15 3 21 3 21 9"></polyline>
+					<polyline points="9 21 3 21 3 15"></polyline>
+					<line x1="21" y1="3" x2="14" y2="10"></line>
+					<line x1="3" y1="21" x2="10" y2="14"></line>
+				</svg>
+				<svg id="fullscreen-icon-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+					<polyline points="4 14 10 14 10 20"></polyline>
+					<polyline points="20 10 14 10 14 4"></polyline>
+					<line x1="14" y1="10" x2="21" y2="3"></line>
+					<line x1="3" y1="21" x2="10" y2="14"></line>
+				</svg>
+				<span id="fullscreen-label" class="desk-btn-label">Layar Penuh</span>
+			</button>
+		</div>
+
+		<main class="game-frame" id="game-frame">
+			<canvas id="canvas" aria-label="Area permainan Coret Kata">
+				Browser kamu belum mendukung elemen canvas HTML5.
+			</canvas>
+
+			<div id="status" role="region" aria-label="Status pemuatan permainan">
+				<div class="brand-card">
+					<svg class="brand-emblem" viewBox="0 0 128 128" aria-hidden="true">
+						<rect x="6" y="6" width="116" height="116" rx="26" fill="#fbf7ec" stroke="#222a3f" stroke-width="6"></rect>
+						<line x1="24" y1="9" x2="24" y2="119" stroke="#e06c6c" stroke-width="2.5"></line>
+						<line x1="9" y1="30" x2="119" y2="30" stroke="#9cc4e8" stroke-width="2"></line>
+						<line x1="9" y1="52" x2="119" y2="52" stroke="#9cc4e8" stroke-width="2"></line>
+						<line x1="9" y1="74" x2="119" y2="74" stroke="#9cc4e8" stroke-width="2"></line>
+						<line x1="9" y1="96" x2="119" y2="96" stroke="#9cc4e8" stroke-width="2"></line>
+						<g transform="translate(-3, -1) rotate(-7 40 58)">
+							<path d="M18 42 Q18 35 25 35 L56 35 L52 47 L58 56 L50 67 L54 79 L25 79 Q18 79 18 72 Z" fill="#fff7de" stroke="#222a3f" stroke-width="4.5" stroke-linejoin="round"></path>
+							<path d="M20 42 Q20 37 25 37 L55 37 L53 43 L20 43 Z" fill="#f4a942"></path>
+							<text x="36" y="69" text-anchor="middle" font-family="system-ui, sans-serif" font-size="27" font-weight="800" fill="#222a3f">A</text>
+						</g>
+						<g transform="translate(3, 1) rotate(7 88 62)">
+							<path d="M74 39 L103 39 Q110 39 110 46 L110 76 Q110 83 103 83 L68 83 L74 70 L68 59 L76 49 Z" fill="#fff7de" stroke="#222a3f" stroke-width="4.5" stroke-linejoin="round"></path>
+							<path d="M74 41 L103 41 Q108 41 108 46 L108 48 L75 48 Z" fill="#f4a942"></path>
+							<text x="91" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#222a3f">a</text>
+						</g>
+						<path d="M84 19 Q63 56 43 100" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"></path>
+						<path d="M84 19 Q63 56 43 100" fill="none" stroke="#d62828" stroke-width="5.2" stroke-linecap="round"></path>
+						<circle cx="96" cy="96" r="20" fill="#1e874b" stroke="#ffffff" stroke-width="4"></circle>
+						<path d="M87 96 L93 102 L105 89" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+					</svg>
+					<h1 class="brand-title">CORET KATA</h1>
+					<p class="brand-subtitle">JURUS EJAAN SD!</p>
+					<p class="brand-tagline">Coret kata <strong>TIDAK BAKU</strong> — biarkan kata <strong>BAKU</strong>!</p>
+				</div>
+
+				<div id="progress-block" class="progress-block">
+					<div id="progress-track" class="progress-track is-indeterminate" aria-hidden="true">
+						<div class="progress-fill"></div>
+					</div>
+					<progress id="status-progress" value="0" max="100"></progress>
+					<p id="status-label" aria-live="polite">Membuka buku tulis...</p>
+				</div>
+
+				<div id="status-notice" role="alert" hidden>
+					<p class="notice-title">Permainan Gagal Dimuat</p>
+					<p id="status-notice-text"></p>
+					<button id="reload-btn" class="reload-btn" type="button">Muat Ulang Halaman</button>
+				</div>
+			</div>
+		</main>
+
+		<dialog id="help-dialog" class="help-dialog" closedby="any" aria-labelledby="help-dialog-title">
+			<div class="dialog-body">
+				<div class="dialog-header">
+					<h2 id="help-dialog-title">Cara Bermain Coret Kata</h2>
+				</div>
+				<ul class="dialog-list">
+					<li>Geser mouse atau jari di layar untuk mencoret kartu kata dengan pulpen merah.</li>
+					<li><strong class="bad">Coret kata TIDAK BAKU</strong> (contoh: <em>APOTIK</em> &rarr; <em>APOTEK</em>, <em>PRAKTEK</em> &rarr; <em>PRAKTIK</em>) untuk meraih poin dan kombo!</li>
+					<li><strong class="good">Biarkan kata BAKU</strong> jatuh dengan aman tanpa dicoret.</li>
+					<li>Kamu memiliki <strong>3 nyawa</strong>. Di akhir permainan, periksa <strong>Catatan Koreksi</strong> untuk mempelajari ejaan KBBI yang benar.</li>
+				</ul>
+				<form method="dialog" class="dialog-actions">
+					<button class="dialog-close-btn" type="submit">Mengerti, Tutup</button>
+				</form>
+			</div>
+		</dialog>
+	</div>
+
+	<noscript>
+		<div class="noscript-banner">
+			JavaScript diperlukan untuk menjalankan permainan Coret Kata. Silakan aktifkan JavaScript di browser kamu.
+		</div>
+	</noscript>
+
+	<script src="$GODOT_URL"></script>
+	<script>
+		const GODOT_CONFIG = $GODOT_CONFIG;
+		const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+
+		// Shell manages exact 9:16 HiDPI canvas sizing so Godot never draws black letterbox bars.
+		GODOT_CONFIG.canvasResizePolicy = 0;
+
+		(function () {
+			const appShell = document.getElementById('app-shell');
+			const gameFrame = document.getElementById('game-frame');
+			const canvas = document.getElementById('canvas');
+			const statusOverlay = document.getElementById('status');
+			const progressBlock = document.getElementById('progress-block');
+			const progressTrack = document.getElementById('progress-track');
+			const statusProgress = document.getElementById('status-progress');
+			const statusLabel = document.getElementById('status-label');
+			const statusNotice = document.getElementById('status-notice');
+			const statusNoticeText = document.getElementById('status-notice-text');
+			const reloadBtn = document.getElementById('reload-btn');
+			const helpBtn = document.getElementById('help-btn');
+			const helpDialog = document.getElementById('help-dialog');
+			const fullscreenBtn = document.getElementById('fullscreen-btn');
+			const fullscreenIconEnter = document.getElementById('fullscreen-icon-enter');
+			const fullscreenIconExit = document.getElementById('fullscreen-icon-exit');
+			const fullscreenLabel = document.getElementById('fullscreen-label');
+
+			const MAX_DPR = 2;
+			let initializing = true;
+			let statusMode = '';
+
+			function syncCanvasSize() {
+				const rect = gameFrame.getBoundingClientRect();
+				if (rect.width <= 0 || rect.height <= 0) {
+					return;
+				}
+				const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+				const targetWidth = Math.max(1, Math.round(rect.width * dpr));
+				const targetHeight = Math.max(1, Math.round(rect.height * dpr));
+				if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+					canvas.width = targetWidth;
+					canvas.height = targetHeight;
+				}
+			}
+
+			syncCanvasSize();
+			if (typeof ResizeObserver !== 'undefined') {
+				const observer = new ResizeObserver(syncCanvasSize);
+				observer.observe(gameFrame);
+			}
+			window.addEventListener('resize', syncCanvasSize);
+			window.addEventListener('orientationchange', () => {
+				window.requestAnimationFrame(syncCanvasSize);
+			});
+
+			// Help modal controls (with backdrop-click fallback for browsers without closedby="any")
+			helpBtn.addEventListener('click', () => {
+				if (typeof helpDialog.showModal === 'function') {
+					helpDialog.showModal();
+				}
+			});
+			helpDialog.addEventListener('click', (event) => {
+				if (event.target === helpDialog) {
+					helpDialog.close();
+				}
+			});
+			helpDialog.addEventListener('close', () => {
+				canvas.focus();
+			});
+
+			// Fullscreen toggle (progressive enhancement: only shown when supported)
+			const canFullscreen = Boolean(
+				document.fullscreenEnabled &&
+				typeof appShell.requestFullscreen === 'function'
+			);
+			if (canFullscreen) {
+				fullscreenBtn.hidden = false;
+				const updateFullscreenState = () => {
+					const active = document.fullscreenElement === appShell;
+					fullscreenBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+					fullscreenIconEnter.hidden = active;
+					fullscreenIconExit.hidden = !active;
+					fullscreenLabel.textContent = active ? 'Keluar Penuh' : 'Layar Penuh';
+					window.requestAnimationFrame(syncCanvasSize);
+				};
+				fullscreenBtn.addEventListener('click', () => {
+					if (document.fullscreenElement === appShell) {
+						document.exitFullscreen().catch(() => {});
+					} else {
+						appShell.requestFullscreen().catch(() => {});
+					}
+				});
+				document.addEventListener('fullscreenchange', updateFullscreenState);
+			}
+
+			reloadBtn.addEventListener('click', () => {
+				window.location.reload();
+			});
+
+			// Prevent browser context menu on right-click or long-press over gameplay canvas
+			canvas.addEventListener('contextmenu', (event) => {
+				event.preventDefault();
+			});
+
+			function setStatusMode(mode) {
+				if (statusMode === mode || !initializing) {
+					return;
+				}
+				if (mode === 'hidden') {
+					initializing = false;
+					statusOverlay.classList.add('is-fading');
+					const removeOverlay = () => {
+						if (statusOverlay.isConnected) {
+							statusOverlay.remove();
+						}
+						syncCanvasSize();
+						canvas.focus();
+					};
+					statusOverlay.addEventListener('transitionend', removeOverlay, { once: true });
+					window.setTimeout(removeOverlay, 340);
+					return;
+				}
+				progressBlock.hidden = mode !== 'progress';
+				statusNotice.hidden = mode !== 'notice';
+				statusMode = mode;
+			}
+
+			function setStatusNotice(text) {
+				while (statusNoticeText.lastChild) {
+					statusNoticeText.removeChild(statusNoticeText.lastChild);
+				}
+				const lines = text.split('\n');
+				lines.forEach((line, index) => {
+					statusNoticeText.appendChild(document.createTextNode(line));
+					if (index < lines.length - 1) {
+						statusNoticeText.appendChild(document.createElement('br'));
+					}
+				});
+			}
+
+			function displayFailureNotice(err) {
+				console.error(err);
+				if (err instanceof Error) {
+					setStatusNotice(err.message);
+				} else if (typeof err === 'string') {
+					setStatusNotice(err);
+				} else {
+					setStatusNotice('Terjadi kesalahan tak terduga saat memuat permainan.');
+				}
+				setStatusMode('notice');
+				initializing = false;
+			}
+
+			const engine = new Engine(GODOT_CONFIG);
+			const missing = Engine.getMissingFeatures({
+				threads: GODOT_THREADS_ENABLED,
+			});
+
+			if (missing.length !== 0) {
+				if (
+					GODOT_CONFIG['serviceWorker'] &&
+					GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] &&
+					'serviceWorker' in navigator
+				) {
+					let serviceWorkerRegistrationPromise;
+					try {
+						serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+					} catch (err) {
+						serviceWorkerRegistrationPromise = Promise.reject(
+							new Error('Pendaftaran Service Worker gagal.')
+						);
+					}
+					Promise.race([
+						serviceWorkerRegistrationPromise.then((registration) => {
+							if (registration != null) {
+								return Promise.reject(new Error('Service Worker sudah terdaftar.'));
+							}
+							return registration;
+						}).then(() => engine.installServiceWorker()),
+						new Promise((resolve) => {
+							window.setTimeout(() => resolve(), 2000);
+						}),
+					]).then(() => {
+						window.location.reload();
+					}).catch((err) => {
+						console.error('Error while registering service worker:', err);
+						displayFailureNotice(
+							'Browser belum mendukung fitur berikut:\n' + missing.join('\n')
+						);
+					});
+				} else {
+					displayFailureNotice(
+						'Fitur browser berikut dibutuhkan untuk menjalankan Coret Kata:\n' + missing.join('\n')
+					);
+				}
+			} else {
+				setStatusMode('progress');
+				engine.startGame({
+					'onProgress': function (current, total) {
+						if (current > 0 && total > 0) {
+							const ratio = Math.min(1, current / total);
+							const percent = Math.round(ratio * 100);
+							progressTrack.classList.remove('is-indeterminate');
+							progressTrack.style.setProperty('--progress', percent + '%');
+							statusProgress.value = current;
+							statusProgress.max = total;
+							statusLabel.textContent = percent >= 100
+								? 'Menyiapkan kartu kata...'
+								: 'Memuat buku ejaan... ' + percent + '%';
+						} else {
+							progressTrack.classList.add('is-indeterminate');
+							statusProgress.removeAttribute('value');
+							statusProgress.removeAttribute('max');
+							statusLabel.textContent = 'Menyiapkan permainan...';
+						}
+					},
+				}).then(() => {
+					setStatusMode('hidden');
+				}, displayFailureNotice);
+			}
+		}());
+	</script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d24qsj8uessjy"]
+
+[ext_resource type="Script" uid="uid://c5t27dmofk57o" path="res://features/slicing/sliced_half.gd" id="1_152ns"]
+[ext_resource type="PackedScene" uid="uid://dh8xuxj5ta41g" path="res://features/slicing/card_visual.tscn" id="2_7xnxl"]
+
+[node name="SlicedHalf" type="Node2D" unique_id=698474157 node_paths=PackedStringArray("clip_polygon", "card_visual", "tear_edge_line")]
+script = ExtResource("1_152ns")
+clip_polygon = NodePath("ClipPolygon")
+card_visual = NodePath("ClipPolygon/CardVisual")
+tear_edge_line = NodePath("TearEdgeLine")
+
+[node name="ClipPolygon" type="Polygon2D" parent="." unique_id=1375021419]
+clip_children = 1
+
+[node name="CardVisual" parent="ClipPolygon" unique_id=113155547 instance=ExtResource("2_7xnxl")]
+
+[node name="TearEdgeLine" type="Line2D" parent="." unique_id=937817141]
+width = 2.5
+default_color = Color(0.84705883, 0.7921569, 0.6431373, 0.9019608)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

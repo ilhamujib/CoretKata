@@ -1,0 +1,143 @@
+[gd_scene format=3 uid="uid://c5ia8xqcsd0ag"]
+
+[ext_resource type="Theme" uid="uid://vcru5p43h7rd" path="res://shared/theme/notebook_theme.tres" id="1_0fs6b"]
+[ext_resource type="Script" uid="uid://c1vlln37l7l8k" path="res://features/ui/game_over/game_over_panel.gd" id="2_wwt70"]
+[ext_resource type="FontFile" uid="uid://bs0rhi0j8rri6" path="res://shared/fonts/patrick_hand.ttf" id="3_8ctyy"]
+[ext_resource type="Texture2D" uid="uid://bhlr1droa6ee1" path="res://features/ui/game_over/panel_sticky_note.png" id="4_wwt70"]
+
+[node name="GameOverPanel" type="Control" unique_id=1423114884 node_paths=PackedStringArray("panel_card", "appreciation_label", "final_score_label", "high_score_label", "mistake_list_container", "empty_mistake_label", "replay_button", "main_menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("1_0fs6b")
+script = ExtResource("2_wwt70")
+panel_card = NodePath("CenterBox/StickyNotePanel")
+appreciation_label = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/AppreciationLabel")
+final_score_label = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ScoresRow/FinalScoreLabel")
+high_score_label = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ScoresRow/HighScoreLabel")
+mistake_list_container = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox/MistakeScroll/MistakeVBox/MistakeList")
+empty_mistake_label = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox/MistakeScroll/MistakeVBox/EmptyMistakeLabel")
+replay_button = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ButtonsVBox/ReplayButton")
+main_menu_button = NodePath("CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ButtonsVBox/MainMenuButton")
+handwriting_font = ExtResource("3_8ctyy")
+
+[node name="DimBackdrop" type="ColorRect" parent="." unique_id=977297244]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.11764706, 0.14117648, 0.1882353, 0.53333336)
+
+[node name="CenterBox" type="CenterContainer" parent="." unique_id=1403908949]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="StickyNotePanel" type="NinePatchRect" parent="CenterBox" unique_id=1510443409]
+custom_minimum_size = Vector2(620, 950)
+layout_mode = 2
+texture = ExtResource("4_wwt70")
+patch_margin_left = 44
+patch_margin_top = 82
+patch_margin_right = 48
+patch_margin_bottom = 56
+
+[node name="ContentMargin" type="MarginContainer" parent="CenterBox/StickyNotePanel" unique_id=1494653759]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 46
+theme_override_constants/margin_top = 92
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 54
+
+[node name="ContentVBox" type="VBoxContainer" parent="CenterBox/StickyNotePanel/ContentMargin" unique_id=522477601]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=649584487]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.13333334, 0.16470589, 0.24705882, 1)
+theme_override_font_sizes/font_size = 34
+text = "PERMAINAN SELESAI!"
+horizontal_alignment = 1
+
+[node name="AppreciationLabel" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=107776523]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78039217, 0.41960785, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 38
+text = "BAGUS!"
+horizontal_alignment = 1
+
+[node name="ScoresRow" type="HBoxContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=490347324]
+layout_mode = 2
+theme_override_constants/separation = 34
+alignment = 1
+
+[node name="FinalScoreLabel" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ScoresRow" unique_id=609245073]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.11764706, 0.16470589, 0.22745098, 1)
+theme_override_font_sizes/font_size = 28
+text = "SKOR: 0"
+
+[node name="HighScoreLabel" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ScoresRow" unique_id=86157667]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5411765, 0.32156864, 0, 1)
+theme_override_font_sizes/font_size = 28
+text = "TERBAIK: 0"
+
+[node name="CorrectionHeader" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=711262975]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17254902, 0.24313726, 0.33333334, 1)
+theme_override_font_sizes/font_size = 24
+text = "CATATAN KOREKSI:"
+horizontal_alignment = 1
+
+[node name="CorrectionBox" type="PanelContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=1004430214]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MistakeScroll" type="ScrollContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox" unique_id=265477883]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MistakeVBox" type="VBoxContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox/MistakeScroll" unique_id=75361272]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="EmptyMistakeLabel" type="Label" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox/MistakeScroll/MistakeVBox" unique_id=794435179]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.105882354, 0.47843137, 0.2627451, 1)
+theme_override_fonts/font = ExtResource("3_8ctyy")
+theme_override_font_sizes/font_size = 24
+text = "Sempurna! Tidak ada salah eja."
+horizontal_alignment = 1
+
+[node name="MistakeList" type="VBoxContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/CorrectionBox/MistakeScroll/MistakeVBox" unique_id=2139837843]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox" unique_id=2065621281]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReplayButton" type="Button" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ButtonsVBox" unique_id=1557549695]
+custom_minimum_size = Vector2(380, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "MAIN LAGI"
+
+[node name="MainMenuButton" type="Button" parent="CenterBox/StickyNotePanel/ContentMargin/ContentVBox/ButtonsVBox" unique_id=1216060938]
+custom_minimum_size = Vector2(380, 72)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 26
+text = "MENU UTAMA"

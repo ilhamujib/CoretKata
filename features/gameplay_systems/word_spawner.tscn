@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dy4ncfip3220e"]
+
+[ext_resource type="Script" uid="uid://dqxc64e0fux5d" path="res://features/gameplay_systems/word_spawner.gd" id="1_q8owq"]
+[ext_resource type="PackedScene" uid="uid://b2lnwrj51odxk" path="res://features/slicing/word_card.tscn" id="2_vbukl"]
+
+[node name="WordSpawner" type="Node2D" unique_id=200695681 node_paths=PackedStringArray("spawn_timer")]
+script = ExtResource("1_q8owq")
+spawn_timer = NodePath("SpawnTimer")
+word_card_scene = ExtResource("2_vbukl")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=460074032]
+wait_time = 2.45

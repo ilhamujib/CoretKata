@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://s4ri3uonxh81"]
+
+[ext_resource type="Script" uid="uid://bukk0tfiaip5f" path="res://features/contexts/main_menu/main_menu_context.gd" id="1_5lnp6"]
+[ext_resource type="PackedScene" uid="uid://dlcobjjd23h0x" path="res://features/ui/main_menu/main_menu_view.tscn" id="2_qwuhx"]
+
+[node name="MainMenuContext" type="Node" unique_id=2102990931 node_paths=PackedStringArray("menu_view")]
+script = ExtResource("1_5lnp6")
+menu_view = NodePath("MenuLayer/MainMenuView")
+
+[node name="MenuLayer" type="CanvasLayer" parent="." unique_id=1763267633]
+
+[node name="MainMenuView" parent="MenuLayer" unique_id=675163447 instance=ExtResource("2_qwuhx")]
+grow_horizontal = 2
+grow_vertical = 2

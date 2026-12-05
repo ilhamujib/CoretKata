@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dnoburx3k84k5"]
+
+[ext_resource type="Script" uid="uid://4jo16dcd3ulv" path="res://features/audio/audio_service.gd" id="1_tqut7"]
+[ext_resource type="AudioStream" uid="uid://bn7j3182rton3" path="res://features/audio/sfx/sfx_paper_slice.mp3" id="2_rfrmj"]
+[ext_resource type="AudioStream" uid="uid://b0ghsc1776bax" path="res://features/audio/sfx/sfx_stamp_correct.wav" id="4_xrp8t"]
+[ext_resource type="AudioStream" uid="uid://cim4rnoxif23j" path="res://features/audio/sfx/sfx_wrong_buzz.wav" id="5_kjfiu"]
+[ext_resource type="AudioStream" uid="uid://c5muvx7l452k5" path="res://features/audio/sfx/sfx_button_tap.mp3" id="6_rfrmj"]
+[ext_resource type="AudioStream" uid="uid://d0gmmb4d3dowv" path="res://features/audio/sfx/sfx_card_toss.mp3" id="7_n86vl"]
+[ext_resource type="AudioStream" uid="uid://crp06jndf00pg" path="res://features/audio/sfx/sfx_game_over.wav" id="8_c5pag"]
+[ext_resource type="AudioStream" uid="uid://du0pgxt14t7fs" path="res://features/audio/bgm/Carefree(chosic.com).mp3" id="9_rfrmj"]
+
+[node name="AudioService" type="Node" unique_id=158195493 node_paths=PackedStringArray("sfx_players", "bgm_player")]
+script = ExtResource("1_tqut7")
+sfx_players = [NodePath("SfxPool/SfxPlayer1"), NodePath("SfxPool/SfxPlayer2"), NodePath("SfxPool/SfxPlayer3"), NodePath("SfxPool/SfxPlayer4"), NodePath("SfxPool/SfxPlayer5"), NodePath("SfxPool/SfxPlayer6")]
+bgm_player = NodePath("BgmPlayer")
+sfx_paper_tear = ExtResource("2_rfrmj")
+sfx_stamp_correct = ExtResource("4_xrp8t")
+sfx_wrong_buzz = ExtResource("5_kjfiu")
+sfx_button_tap = ExtResource("6_rfrmj")
+sfx_card_toss = ExtResource("7_n86vl")
+sfx_game_over = ExtResource("8_c5pag")
+
+[node name="SfxPool" type="Node" parent="." unique_id=1785700025]
+
+[node name="SfxPlayer1" type="AudioStreamPlayer" parent="SfxPool" unique_id=561529930]
+
+[node name="SfxPlayer2" type="AudioStreamPlayer" parent="SfxPool" unique_id=175415184]
+
+[node name="SfxPlayer3" type="AudioStreamPlayer" parent="SfxPool" unique_id=1076528515]
+
+[node name="SfxPlayer4" type="AudioStreamPlayer" parent="SfxPool" unique_id=1314465770]
+
+[node name="SfxPlayer5" type="AudioStreamPlayer" parent="SfxPool" unique_id=1494890822]
+
+[node name="SfxPlayer6" type="AudioStreamPlayer" parent="SfxPool" unique_id=389240256]
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="." unique_id=1912474245]
+stream = ExtResource("9_rfrmj")
+volume_db = -12.0

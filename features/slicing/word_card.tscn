@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b2lnwrj51odxk"]
+
+[ext_resource type="Script" uid="uid://bqd05n2ov5ono" path="res://features/slicing/word_card.gd" id="1_e3el0"]
+[ext_resource type="PackedScene" uid="uid://dh8xuxj5ta41g" path="res://features/slicing/card_visual.tscn" id="2_hc1i1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6xa8i"]
+size = Vector2(388, 128)
+
+[node name="WordCard" type="Area2D" unique_id=2038102311 node_paths=PackedStringArray("card_visual", "collision_shape", "visibility_notifier")]
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_e3el0")
+card_visual = NodePath("CardVisual")
+collision_shape = NodePath("CollisionShape2D")
+visibility_notifier = NodePath("VisibilityNotifier")
+
+[node name="CardVisual" parent="." unique_id=113155547 instance=ExtResource("2_hc1i1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1640590444]
+shape = SubResource("RectangleShape2D_6xa8i")
+
+[node name="VisibilityNotifier" type="VisibleOnScreenNotifier2D" parent="." unique_id=276249848]
+rect = Rect2(-200, -70, 400, 140)

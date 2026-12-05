@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bv0sei6wvdw3m"]
+
+[ext_resource type="Script" uid="uid://ckemk2gsytaxu" path="res://features/gameplay_systems/correction_stamp.gd" id="1_d4j81"]
+[ext_resource type="Texture2D" uid="uid://c5fgv2dafte8u" path="res://features/gameplay_systems/stamp_correct.png" id="2_th0wo"]
+[ext_resource type="Texture2D" uid="uid://50hiur2wypma" path="res://features/gameplay_systems/stamp_wrong.png" id="3_q5cap"]
+[ext_resource type="Theme" uid="uid://vcru5p43h7rd" path="res://shared/theme/notebook_theme.tres" id="4_kn5vt"]
+
+[node name="CorrectionStamp" type="Node2D" unique_id=1964986100 node_paths=PackedStringArray("stamp_sprite", "correction_label")]
+z_index = 15
+script = ExtResource("1_d4j81")
+stamp_sprite = NodePath("StampSprite")
+correction_label = NodePath("CorrectionLabel")
+correct_texture = ExtResource("2_th0wo")
+wrong_texture = ExtResource("3_q5cap")
+
+[node name="StampSprite" type="Sprite2D" parent="." unique_id=1813055292]
+position = Vector2(0, -16)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("2_th0wo")
+
+[node name="CorrectionLabel" type="Label" parent="." unique_id=299289535]
+offset_left = -170.0
+offset_top = 42.0
+offset_right = 170.0
+offset_bottom = 98.0
+theme = ExtResource("4_kn5vt")
+theme_override_colors/font_outline_color = Color(1, 0.99215686, 0.9607843, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1

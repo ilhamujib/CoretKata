@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dh8xuxj5ta41g"]
+
+[ext_resource type="Script" uid="uid://dxnkhrwprbjkf" path="res://features/slicing/card_visual.gd" id="1_sgprk"]
+[ext_resource type="Texture2D" uid="uid://byagwmjuvraq6" path="res://features/slicing/assets/word_card_whole.png" id="2_y81ps"]
+[ext_resource type="Theme" uid="uid://vcru5p43h7rd" path="res://shared/theme/notebook_theme.tres" id="3_tq6mu"]
+
+[node name="CardVisual" type="Node2D" unique_id=113155547 node_paths=PackedStringArray("card_sprite", "word_label")]
+script = ExtResource("1_sgprk")
+card_sprite = NodePath("CardSprite")
+word_label = NodePath("WordLabel")
+
+[node name="CardSprite" type="Sprite2D" parent="." unique_id=934967875]
+texture = ExtResource("2_y81ps")
+
+[node name="WordLabel" type="Label" parent="." unique_id=1803934677]
+offset_left = -180.0
+offset_top = -50.0
+offset_right = 180.0
+offset_bottom = 54.0
+theme = ExtResource("3_tq6mu")
+theme_override_colors/font_color = Color(0.11764706, 0.16470589, 0.22745098, 1)
+theme_override_font_sizes/font_size = 44
+text = "KWANTITAS"
+horizontal_alignment = 1
+vertical_alignment = 1
